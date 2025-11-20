@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Find Doctors | MedConnect</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="flex">
+        <a class="header-logo" href="index.html">MedConnect</a>
+        <nav>
+          <ul>
+            <li><a href="doctors.html">Find Doctor</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+          <a class="btn btn-primary btn-small" href="appointment.html">Get Started</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <h1>Find Your <span class="highlight">Doctor</span></h1>
+        <p>Choose from our network of certified healthcare professionals specializing in various medical fields.</p>
+        <div class="hero-actions">
+          <a href="#doctor-list" class="btn btn-primary btn-large">Browse Doctors</a>
+          <a href="appointment.html" class="btn btn-secondary btn-large">Book Now</a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1551190822-a9333d879b1f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Medical professionals" />
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <section id="doctor-list" class="mt-2 mb-2"></section>
+  </div>
+
+  <footer>
+    <p>&copy; 2023 MedConnect. All rights reserved. | <a href="about.html" style="color: white;">About Us</a> | <a href="contact.html" style="color: white;">Contact</a></p>
+  </footer>
+
+  <script src="js/script.js"></script>
+  <script>
+    const doctors = [
+      { id: 1, name: "Dr. A. Sharma", specialty: "Cardiologist", time: "10 AM - 1 PM", rating: 4.8, experience: "15 years" },
+      { id: 2, name: "Dr. Neha Patel", specialty: "Dermatologist", time: "2 PM - 5 PM", rating: 4.9, experience: "12 years" },
+      { id: 3, name: "Dr. R. Verma", specialty: "General Physician", time: "5 PM - 8 PM", rating: 4.7, experience: "20 years" }
+    ];
+
+    const container = document.getElementById("doctor-list");
+    doctors.forEach((d, index) => {
+      container.innerHTML += `
+        <div class="card" style="--i: ${index};">
+          <h3>${d.name}</h3>
+          <p><strong>${d.specialty}</strong></p>
+          <p><b>Experience:</b> ${d.experience}</p>
+          <p><b>Rating:</b> ⭐ ${d.rating}/5</p>
+          <p><b>Available:</b> ${d.time}</p>
+          <a href="appointment.html?id=${d.id}" class="btn">Book Appointment</a>
+        </div>
+      `;
+    });
+  </script>
+</body>
+</html>

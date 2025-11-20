@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Appointment | MedConnect</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="flex">
+        <a class="header-logo" href="index.html">MedConnect</a>
+        <nav>
+          <ul>
+            <li><a href="doctors.html">Find Doctor</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+          <a class="btn btn-primary btn-small" href="appointment.html">Get Started</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <h1>Book Your <span class="highlight">Appointment</span></h1>
+        <p>Schedule a virtual consultation with your chosen doctor from the comfort of your home.</p>
+        <div class="hero-actions">
+          <a href="#appointmentForm" class="btn btn-primary btn-large">Book Now</a>
+          <a href="doctors.html" class="btn btn-secondary btn-large">Find Doctor</a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Online appointment booking" />
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <form id="appointmentForm" class="mt-2 mb-2">
+      <label for="patientName">Full Name:</label>
+      <input type="text" id="patientName" name="patientName" required>
+
+      <label for="email">Email Address:</label>
+      <input type="email" id="email" name="email" required>
+
+      <label for="phone">Phone Number:</label>
+      <input type="tel" id="phone" name="phone" required>
+
+      <label for="date">Preferred Date:</label>
+      <input type="date" id="date" name="date" required min="<?php echo date('Y-m-d'); ?>">
+
+      <label for="time">Preferred Time:</label>
+      <select id="time" name="time" required>
+        <option value="">Select a time</option>
+        <option value="09:00">9:00 AM</option>
+        <option value="10:00">10:00 AM</option>
+        <option value="11:00">11:00 AM</option>
+        <option value="14:00">2:00 PM</option>
+        <option value="15:00">3:00 PM</option>
+        <option value="16:00">4:00 PM</option>
+        <option value="17:00">5:00 PM</option>
+      </select>
+
+      <label for="reason">Reason for Visit:</label>
+      <textarea id="reason" name="reason" rows="3" placeholder="Briefly describe your symptoms or reason for consultation" required></textarea>
+
+      <button type="submit" class="btn">Confirm Booking</button>
+    </form>
+  </div>
+
+  <footer>
+    <p>&copy; 2023 MedConnect. All rights reserved. | <a href="about.html" style="color: white;">About Us</a> | <a href="contact.html" style="color: white;">Contact</a></p>
+  </footer>
+
+  <script src="js/script.js"></script>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const doctorId = params.get("id");
+
+    // Set minimum date to today
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('date').setAttribute('min', today);
+
+    document.getElementById("appointmentForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const appointment = {
+        doctorId,
+        patientName: document.getElementById("patientName").value,
+        email: document.getElementById("email").value,
+        phone: document.getElementById("phone").value,
+        date: document.getElementById("date").value,
+        time: document.getElementById("time").value,
+        reason: document.getElementById("reason").value,
+        timestamp: new Date().toISOString()
+      };
+      const data = JSON.parse(localStorage.getItem("appointments") || "[]");
+      data.push(appointment);
+      localStorage.setItem("appointments", JSON.stringify(data));
+      alert("✅ Appointment booked successfully! You will receive a confirmation email shortly.");
+      window.location.href = "dashboard.html";
+    });
+
+    // Add focus effects to textarea
+    document.getElementById('reason').addEventListener('focus', function() {
+      this.style.borderColor = '#52ab98';
+      this.style.boxShadow = '0 0 0 3px rgba(82, 171, 152, 0.1)';
+    });
+
+    document.getElementById('reason').addEventListener('blur', function() {
+      this.style.borderColor = '#e1e8ed';
+      this.style.boxShadow = 'none';
+    });
+  </script>
+</body>
+</html>

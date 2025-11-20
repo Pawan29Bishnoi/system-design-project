@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Appointments | MedConnect</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="flex">
+        <a class="header-logo" href="index.html">MedConnect</a>
+        <nav>
+          <ul>
+            <li><a href="doctors.html">Find Doctor</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+          <a class="btn btn-primary btn-small" href="appointment.html">Get Started</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <h1>My <span class="highlight">Appointments</span></h1>
+        <p>Manage your upcoming and past consultations with ease and convenience.</p>
+        <div class="hero-actions">
+          <a href="appointment.html" class="btn btn-primary btn-large">Book New</a>
+          <a href="#appointments" class="btn btn-secondary btn-large">View All</a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Appointment management" />
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <div id="appointments" class="mt-2 mb-2"></div>
+  </div>
+
+  <footer>
+    <p>&copy; 2023 MedConnect. All rights reserved. | <a href="about.html" style="color: white;">About Us</a> | <a href="contact.html" style="color: white;">Contact</a></p>
+  </footer>
+
+  <script src="js/script.js"></script>
+  <script>
+    const doctors = {
+      1: "Dr. A. Sharma (Cardiologist)",
+      2: "Dr. Neha Patel (Dermatologist)",
+      3: "Dr. R. Verma (General Physician)"
+    };
+
+    const appointments = JSON.parse(localStorage.getItem("appointments") || "[]");
+    const container = document.getElementById("appointments");
+
+    if (appointments.length === 0) {
+      container.innerHTML = `
+        <div class="card">
+          <h3>No Appointments Yet</h3>
+          <p>You haven't booked any appointments. Start by finding a doctor that suits your needs.</p>
+          <a href="doctors.html" class="btn">Find a Doctor</a>
+        </div>
+      `;
+    } else {
+      // Sort appointments by date (upcoming first)
+      appointments.sort((a, b) => new Date(a.date + ' ' + (a.time || '00:00')) - new Date(b.date + ' ' + (b.time || '00:00')));
+
+      appointments.forEach((a, i) => {
+        const appointmentDate = new Date(a.date + ' ' + (a.time || '00:00'));
+        const now = new Date();
+        const isUpcoming = appointmentDate > now;
+        const status = isUpcoming ? 'Upcoming' : 'Completed';
+
+        container.innerHTML += `
+          <div class="card" style="--i: ${i};">
+            <h3>${doctors[a.doctorId]}</h3>
+            <p><strong>Status:</strong> <span style="color: ${isUpcoming ? '#52ab98' : '#95a5a6'};">${status}</span></p>
+            <p><strong>Date:</strong> ${new Date(a.date).toLocaleDateString()}</p>
+            ${a.time ? `<p><strong>Time:</strong> ${a.time}</p>` : ''}
+            <p><strong>Patient:</strong> ${a.patientName}</p>
+            ${a.reason ? `<p><strong>Reason:</strong> ${a.reason}</p>` : ''}
+            ${isUpcoming ? `<button onclick="join(${i})" class="btn">Join Consultation</button>` : `<button onclick="viewDetails(${i})" class="btn">View Details</button>`}
+            ${isUpcoming ? `<button onclick="cancel(${i})" class="btn danger">Cancel</button>` : ''}
+          </div>
+        `;
+      });
+    }
+
+    function join(i) {
+      window.location.href = "consult.html";
+    }
+
+    function cancel(i) {
+      if (confirm("Are you sure you want to cancel this appointment?")) {
+        appointments.splice(i, 1);
+        localStorage.setItem("appointments", JSON.stringify(appointments));
+        location.reload();
+      }
+    }
+
+    function viewDetails(i) {
+      const appointment = appointments[i];
+      alert(`Appointment Details:\n\nDoctor: ${doctors[appointment.doctorId]}\nDate: ${appointment.date}\nTime: ${appointment.time || 'N/A'}\nPatient: ${appointment.patientName}\nReason: ${appointment.reason || 'N/A'}`);
+    }
+  </script>
+</body>
+</html>
